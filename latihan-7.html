@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Soal 4</title>
+  </head>
+  <body>
+    <h2>Form Login</h2>
+    <form id="loginForm">
+      <label>Email:</label><br />
+      <input type="text" id="email" /><br />
+      <small id="emailError" style="color: red"></small><br />
+
+      <label>Password:</label><br />
+      <input type="password" id="password" /><br />
+      <small id="passError" style="color: red"></small><br />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
+      const emailError = document.getElementById("emailError");
+      const passError = document.getElementById("passError");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        emailError.textContent = "";
+        passError.textContent = "";
+
+        if (!email.value.includes("@")) {
+          emailError.textContent = "Email harus mengandung @";
+          valid = false;
+        }
+
+        if (password.value.length < 8) {
+          passError.textContent = "Password minimal 8 karakter";
+          valid = false;
+        }
+
+        if (valid) {
+          alert("Login berhasil");
+          form.reset();
+        }
+      });
+    </script>
+  </body>
+</html>

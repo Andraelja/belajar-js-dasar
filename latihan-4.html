@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan 4</title>
+  </head>
+  <body>
+    <h2>Menampilkan data berdasarkan permintaan</h2>
+    <ul id="data"></ul>
+
+    <script>
+      const students = [
+        { name: "Andi", grade: 85 },
+        { name: "Budi", grade: 60 },
+        { name: "Citra", grade: 72 },
+        { name: "Dewi", grade: 90 },
+      ];
+
+      const data = document.getElementById("data");
+
+      students.forEach((student) => {
+        if (student.grade >= 70) {
+          const li = document.createElement("li");
+          li.textContent = `Nama: ${student.name} | Nilai: ${student.grade}`;
+          data.appendChild(li);
+        }
+      });
+    </script>
+  </body>
+</html>

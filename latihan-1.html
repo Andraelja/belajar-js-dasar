@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan 1</title>
+  </head>
+  <body>
+    <h3>Daftar Item</h3>
+
+    <button id="tambahItem">Tambah</button>
+    <ul id="listItem"></ul>
+
+    <script>
+      const addBtn = document.getElementById("tambahItem");
+      const listItem = document.getElementById("listItem");
+      let counter = 0;
+
+      addBtn.addEventListener("click", () => {
+        counter++;
+
+        const li = document.createElement("li");
+        li.textContent = "item" + counter;
+        listItem.appendChild(li);
+      });
+    </script>
+  </body>
+</html>

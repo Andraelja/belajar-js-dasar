@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan Tabel</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 15px;
+      }
+      th, td {
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+        text-align: left;
+      }
+      th {
+        background: #f2f2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Form Tambah Data Mahasiswa</h3>
+    <form id="form">
+      <label for="nama">Nama:</label>
+      <input type="text" id="nama" />
+
+      <label for="nim">NIM:</label>
+      <input type="text" id="nim" />
+
+      <button type="submit">Tambah</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>NIM</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <script>
+      const form = document.getElementById("form");
+      const nama = document.getElementById("nama");
+      const nim = document.getElementById("nim");
+      const tableBody = document.getElementById("tableBody");
+      let counter = 0;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (nama.value.trim() === "" || nim.value.trim() === "") {
+          alert("Nama dan NIM harus diisi!");
+          return;
+        }
+
+        counter++;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${counter}</td>
+          <td>${nama.value}</td>
+          <td>${nim.value}</td>
+        `;
+
+        tableBody.appendChild(tr);
+
+        nama.value = "";
+        nim.value = "";
+      });
+    </script>
+  </body>
+</html>
+y

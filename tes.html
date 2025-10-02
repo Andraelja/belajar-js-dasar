@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Daftar Nama Mahasiswa</h2>
+
+    <ul id="dataList" class="list"></ul>
+
+    <button id="tombolSebelumnya">Prev</button>
+    <button id="tombolLanjut">Next</button>
+    <span id="infoHalaman"></span>
+
+    <script>
+      const mahasiswa = [
+        "Andra",
+        "Caca",
+        "Ilham",
+        "Ines",
+        "Fikri",
+        "Fauzia",
+        "Ade",
+        "Kia",
+        "Febri",
+      ];
+
+      const perHalaman = 3;
+      let halamanSaatIni = 1;
+      const totalHalaman = Math.ceil(mahasiswa.length / perHalaman);
+
+      const dataList = document.getElementById("dataList");
+      const tombolSebelumnya = document.getElementById("tombolSebelumnya");
+      const tombolLanjut = document.getElementById("tombolLanjut");
+      const infoHalaman = document.getElementById("infoHalaman");
+
+      function render() {
+        const mulai = (halamanSaatIni - 1) * perHalaman;
+        const selesai = mulai + perHalaman;
+        const halamanData = mahasiswa.slice(mulai, selesai);
+
+        dataList.innerHTML = "";
+        if (halamanData.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "Tidak ada data!";
+          dataList.appendChild(li);
+        } else {
+          halamanData.forEach((item, index) => {
+            const li = document.createElement("li");
+            li.textContent = `${mulai + index + 1}. ${item}`;
+            dataList.appendChild(li);
+          });
+        }
+
+        tombolSebelumnya.disabled = halamanSaatIni === 1;
+        tombolLanjut.disabled = halamanSaatIni === totalHalaman;
+
+        infoHalaman.textContent = `Halaman ${halamanSaatIni} dari ${totalHalaman} - Menampilkan ${halamanData.length} item`;
+      }
+
+      tombolSebelumnya.addEventListener("click", () => {
+        if (halamanSaatIni > 1) {
+          halamanSaatIni--;
+          render();
+        }
+      });
+
+      tombolLanjut.addEventListener("click", () => {
+        if (halamanSaatIni < totalHalaman) {
+          halamanSaatIni++;
+          render();
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>

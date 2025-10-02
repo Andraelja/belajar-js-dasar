@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pagination Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        max-width: 600px;
+        margin: auto;
+      }
+      .list {
+        margin: 12px 0;
+        padding: 0;
+        list-style: none;
+      }
+      .list li {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        margin-bottom: 6px;
+        border-radius: 6px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 12px;
+      }
+      button[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .page-info {
+        margin-left: 8px;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Daftar Produk (Pagination)</h2>
+
+    <ul id="dataList" class="list"></ul>
+
+    <div class="controls">
+      <button id="prevBtn">Prev</button>
+      <button id="nextBtn">Next</button>
+      <span class="page-info" id="pageInfo"></span>
+    </div>
+
+    <script>
+      const products = [
+        "Laptop",
+        "Mouse",
+        "Keyboard",
+        "Monitor",
+        "Printer",
+        "Speaker",
+        "Camera",
+        "Tablet",
+        "Phone",
+        "Charger",
+      ];
+
+      const perPage = 3;
+      let currentPage = 1;
+      const totalPages = Math.ceil(products.length / perPage);
+
+      const dataList = document.getElementById("dataList");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const pageInfo = document.getElementById("pageInfo");
+
+      function render() {
+        const start = (currentPage - 1) * perPage;
+        const end = start + perPage;
+        const pageData = products.slice(start, end);
+
+        dataList.innerHTML = "";
+        if (pageData.length === 0) {
+          const li = document.createElement("li");
+          li.textContent = "Tidak ada data.";
+          dataList.appendChild(li);
+        } else {
+          pageData.forEach((item, idx) => {
+            const li = document.createElement("li");
+            li.textContent = `${start + idx + 1}. ${item}`;
+            dataList.appendChild(li);
+          });
+        }
+
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = currentPage === totalPages;
+
+        pageInfo.textContent = `Halaman ${currentPage} dari ${totalPages} — Menampilkan ${pageData.length} item`;
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          render();
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          render();
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>

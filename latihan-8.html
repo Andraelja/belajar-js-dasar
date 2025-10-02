@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Soal 5</title>
+</head>
+<body>
+  <h2>Quiz: Apa ibu kota Indonesia?</h2>
+  <button onclick="cekJawaban('Jakarta')">Jakarta</button>
+  <button onclick="cekJawaban('Bandung')">Bandung</button>
+  <button onclick="cekJawaban('Surabaya')">Surabaya</button>
+  <p id="hasil"></p>
+
+  <script>
+    function cekJawaban(jawaban) {
+      const hasil = document.getElementById("hasil");
+      if (jawaban === "Jakarta") {
+        hasil.textContent = "Benar ✅";
+        hasil.style.color = "green";
+      } else {
+        hasil.textContent = "Salah ❌";
+        hasil.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
